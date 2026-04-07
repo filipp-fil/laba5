@@ -13,14 +13,6 @@ public class CommandRegistry {
         return commands.get(name.toLowerCase());
     }
 
-    public Collection<Command> getAll() {
-        return commands.values();
-    }
-
-    public boolean contains(String name) {
-        return commands.containsKey(name.toLowerCase());
-    }
-
     public void printHelp() {
         System.out.println("\nДоступные команды:");
         for (Command command : commands.values()) {

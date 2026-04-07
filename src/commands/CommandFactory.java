@@ -1,14 +1,17 @@
 package commands;
 
-import product.ProductApp;
+import product.ConsoleApplication;
 import product.ProductReader;
 
+/**
+ * Фабрика для создания и регистрации всех команд.
+ */
 public class CommandFactory {
-    private final ProductApp app;
+    private final ConsoleApplication app;
     private final ProductReader productReader;
     private final CommandRegistry registry;
 
-    public CommandFactory(ProductApp app, ProductReader productReader) {
+    public CommandFactory(ConsoleApplication app, ProductReader productReader) {
         this.app = app;
         this.productReader = productReader;
         this.registry = new CommandRegistry();

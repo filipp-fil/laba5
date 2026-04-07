@@ -1,12 +1,19 @@
 package commands;
 
-import product.ProductApp;
+import product.ConsoleApplication;
 import java.util.Scanner;
 
+/**
+ * Команда для удаления продукта по ID.
+ */
 public class RemoveByIdCommand implements Command {
-    private final ProductApp app;
+    private final ConsoleApplication app;
 
-    public RemoveByIdCommand(ProductApp app) {
+    /**
+     * Конструктор команды remove_by_id.
+     * @param app консольное приложение
+     */
+    public RemoveByIdCommand(ConsoleApplication app) {
         this.app = app;
     }
 
@@ -19,7 +26,7 @@ public class RemoveByIdCommand implements Command {
 
         try {
             long id = Long.parseLong(args[0]);
-            boolean removed = app.getCollection().removeIf(p -> p.getId() == id);
+            boolean removed = app.getCollectionManager().removeById(id);
             if (removed) {
                 System.out.println("Продукт с ID " + id + " удалён");
             } else {

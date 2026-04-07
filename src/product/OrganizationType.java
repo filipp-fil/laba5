@@ -10,7 +10,7 @@ public enum OrganizationType {
     public static String getNames() {
         StringBuilder sb = new StringBuilder();
         for (OrganizationType type : values()) {
-            if (sb.length() > 0) sb.append(", ");
+            if (!sb.isEmpty()) sb.append(", ");
             sb.append(type.name());
         }
         return sb.toString();

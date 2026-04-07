@@ -4,15 +4,28 @@ import commands.Command;
 import commands.CommandRegistry;
 import java.util.Scanner;
 
+/**
+ * Менеджер для выполнения команд.
+ */
 public class CommandManager {
     private final CommandRegistry registry;
-    private final ProductApp app;
+    private final ConsoleApplication app;
 
-    public CommandManager(CommandRegistry registry, ProductApp app) {
+    /**
+     * Конструктор менеджера команд.
+     * @param registry реестр команд
+     * @param app консольное приложение
+     */
+    public CommandManager(CommandRegistry registry, ConsoleApplication app) {
         this.registry = registry;
         this.app = app;
     }
 
+    /**
+     * Выполнить команду по её имени.
+     * @param input пользовательский ввод
+     * @param scanner сканнер для чтения данных
+     */
     public void executeCommand(String input, Scanner scanner) {
         String[] parts = input.split(" ", 2);
         String commandName = parts[0].toLowerCase();
@@ -24,18 +37,17 @@ public class CommandManager {
                 command.execute(scanner, args);
             } catch (Exception e) {
                 System.err.println("Ошибка выполнения команды: " + e.getMessage());
-                e.printStackTrace();
             }
         } else {
             System.out.println("Неизвестная команда. Введите 'help'");
         }
     }
 
-    public void printHelp() {
-        registry.printHelp();
-    }
-
-    public ProductApp getApp() {
+    /**
+     * Получить консольное приложение.
+     * @return экземпляр ConsoleApplication
+     */
+    public ConsoleApplication getApp() {
         return app;
     }
 }

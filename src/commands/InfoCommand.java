@@ -1,12 +1,15 @@
 package commands;
 
-import product.ProductApp;
+import product.ConsoleApplication;
 import java.util.Scanner;
 
+/**
+ * Команда для вывода информации о коллекции.
+ */
 public class InfoCommand implements Command {
-    private final ProductApp app;
+    private final ConsoleApplication app;
 
-    public InfoCommand(ProductApp app) {
+    public InfoCommand(ConsoleApplication app) {
         this.app = app;
     }
 
@@ -14,7 +17,7 @@ public class InfoCommand implements Command {
     public void execute(Scanner scanner, String[] args) {
         System.out.println("Тип коллекции: LinkedHashSet");
         System.out.println("Дата инициализации: " + app.getInitDate());
-        System.out.println("Количество элементов: " + app.getCollection().size());
+        System.out.println("Количество элементов: " + app.getCollectionManager().size());
     }
 
     @Override

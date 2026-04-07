@@ -1,5 +1,7 @@
 package product;
 
+import java.util.Locale;
+
 public class Location {
     private Long x;
     private Double y;
@@ -18,12 +20,21 @@ public class Location {
     public Double getZ() { return z; }
     public String getName() { return name; }
 
+    public void setX(Long x) { this.x = x; }
+    public void setY(Double y) { this.y = y; }
+    public void setZ(Double z) { this.z = z; }
+    public void setName(String name) { this.name = name; }
+
+    /**
+     * Преобразует локацию в CSV строку (4 поля).
+     * Использует точку как десятичный разделитель.
+     */
     public String toCsvString() {
-        return String.format("%d,%f,%f,%s", x, y, z, name);
+        return String.format(Locale.US, "%d,%f,%f,%s", x, y, z, name);
     }
 
     @Override
     public String toString() {
-        return String.format("Location{x=%d, y=%f, z=%f, name='%s'}", x, y, z, name);
+        return String.format(Locale.US, "Location{x=%d, y=%f, z=%f, name='%s'}", x, y, z, name);
     }
 }
