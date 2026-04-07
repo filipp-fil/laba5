@@ -1,15 +1,24 @@
 package commands;
 
 import product.Product;
-import product.ProductApp;
+import product.ConsoleApplication;
 import product.ProductReader;
 import java.util.Scanner;
 
+/**
+ * Команда для добавления продукта, если он больше максимального.
+ * Сравнение происходит по manufactureCost.
+ */
 public class AddIfMaxCommand implements Command {
-    private final ProductApp app;
+    private final ConsoleApplication app;
     private final ProductReader productReader;
 
-    public AddIfMaxCommand(ProductApp app, ProductReader productReader) {
+    /**
+     * Конструктор команды add_if_max.
+     * @param app консольное приложение
+     * @param productReader ридер для чтения продукта
+     */
+    public AddIfMaxCommand(ConsoleApplication app, ProductReader productReader) {
         this.app = app;
         this.productReader = productReader;
     }
@@ -18,21 +27,16 @@ public class AddIfMaxCommand implements Command {
     public void execute(Scanner scanner, String[] args) {
         Product newProduct = productReader.readProduct(scanner);
 
-        if (app.getCollection().isEmpty()) {
-            app.getCollection().add(newProduct);
+        if (app.getCollectionManager().isEmpty()) {
+            app.getCollectionManager().addProduct(newProduct);
             System.out.println("Добавлен (коллекция была пуста)");
             return;
         }
 
-        Product max = null;
-        for (Product p : app.getCollection()) {
-            if (max == null || p.compareTo(max) > 0) {
-                max = p;
-            }
-        }
+        Product max = app.getCollectionManager().findMax();
 
         if (newProduct.compareTo(max) > 0) {
-            app.getCollection().add(newProduct);
+            app.getCollectionManager().addProduct(newProduct);
             System.out.println("Добавлен (больше максимального)");
         } else {
             System.out.println("Не добавлен (не больше максимального)");

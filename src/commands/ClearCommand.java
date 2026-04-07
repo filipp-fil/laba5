@@ -1,18 +1,26 @@
 package commands;
 
-import product.ProductApp;
+import product.ConsoleApplication;
 import java.util.Scanner;
 
+/**
+ * Команда для очистки коллекции.
+ * Удаляет все элементы из коллекции.
+ */
 public class ClearCommand implements Command {
-    private final ProductApp app;
+    private final ConsoleApplication app;
 
-    public ClearCommand(ProductApp app) {
+    /**
+     * Конструктор команды clear.
+     * @param app консольное приложение
+     */
+    public ClearCommand(ConsoleApplication app) {
         this.app = app;
     }
 
     @Override
     public void execute(Scanner scanner, String[] args) {
-        app.getCollection().clear();
+        app.getCollectionManager().clear();
         System.out.println("Коллекция очищена");
     }
 

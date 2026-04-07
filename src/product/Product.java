@@ -1,14 +1,14 @@
 package product;
 
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 
 public class Product implements Comparable<Product> {
     private static long nextId = 1;
     private long id;
     private String name;
     private Coordinates coordinates;
-    private LocalDate creationDate;
+    private final LocalDate creationDate;
     private Integer price;
     private Float manufactureCost;
     private UnitOfMeasure unitOfMeasure;
@@ -36,8 +36,28 @@ public class Product implements Comparable<Product> {
         this.manufactureCost = manufactureCost;
         this.unitOfMeasure = unitOfMeasure;
         this.manufacturer = manufacturer;
-        if (id >= nextId) nextId = id + 1;
+        updateNextId(id);
     }
+
+    private static void updateNextId(long id) {
+        if (id >= nextId) {
+            nextId = id + 1;
+        }
+    }
+
+    public static void syncNextId(java.util.Collection<Product> products) {
+        long maxId = 0;
+        for (Product p : products) {
+            if (p.getId() > maxId) {
+                maxId = p.getId();
+            }
+        }
+        if (maxId >= nextId) {
+            nextId = maxId + 1;
+        }
+    }
+
+    // ========== Геттеры ==========
 
     public long getId() { return id; }
     public String getName() { return name; }
@@ -48,6 +68,8 @@ public class Product implements Comparable<Product> {
     public UnitOfMeasure getUnitOfMeasure() { return unitOfMeasure; }
     public Organization getManufacturer() { return manufacturer; }
 
+    // ========== Сеттеры ==========
+
     public void setId(long id) { this.id = id; }
     public void setName(String name) { this.name = name; }
     public void setCoordinates(Coordinates coordinates) { this.coordinates = coordinates; }
@@ -56,12 +78,24 @@ public class Product implements Comparable<Product> {
     public void setUnitOfMeasure(UnitOfMeasure unitOfMeasure) { this.unitOfMeasure = unitOfMeasure; }
     public void setManufacturer(Organization manufacturer) { this.manufacturer = manufacturer; }
 
+    /**
+     * Преобразует продукт в CSV строку.
+     * Использует точку как десятичный разделитель.
+     */
     public String toCsvString() {
-        return String.format("%d,%s,%s,%s,%s,%d,%f,%s,%s",
-                id, name, coordinates.getX(), coordinates.getY(), creationDate,
-                price, manufactureCost,
-                unitOfMeasure != null ? unitOfMeasure.name() : "",
-                manufacturer.toCsvString());
+        String productPart = String.format(Locale.US, "%d,%s,%f,%f,%s,%d,%f,%s",
+                id,
+                name,
+                coordinates.getX(),
+                coordinates.getY(),
+                creationDate,
+                price,
+                manufactureCost,
+                unitOfMeasure != null ? unitOfMeasure.name() : "");
+
+        String organizationPart = manufacturer.toCsvString();
+
+        return productPart + "," + organizationPart;
     }
 
     @Override
@@ -71,7 +105,7 @@ public class Product implements Comparable<Product> {
 
     @Override
     public String toString() {
-        return String.format("Product{id=%d, name='%s', price=%d, cost=%.2f, uom=%s, manufacturer=%s}",
+        return String.format(Locale.US, "Product{id=%d, name='%s', price=%d, cost=%.2f, uom=%s, manufacturer=%s}",
                 id, name, price, manufactureCost, unitOfMeasure, manufacturer.getName());
     }
 

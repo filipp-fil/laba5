@@ -29,7 +29,7 @@ public class ProductReader {
     private Coordinates readCoordinates(Scanner scanner) {
         System.out.println("Координаты:");
 
-        Float x;
+        float x;
         while (true) {
             System.out.print("  X: ");
             try {
@@ -40,7 +40,7 @@ public class ProductReader {
             }
         }
 
-        Double y;
+        double y;
         while (true) {
             System.out.print("  Y: ");
             try {
@@ -79,10 +79,21 @@ public class ProductReader {
     }
 
     private UnitOfMeasure readUnitOfMeasure(Scanner scanner) {
-        System.out.println("Единица измерения (" + UnitOfMeasure.getNames() + "):");
-        System.out.print("  (оставьте пустым, если неизвестно): ");
-        String uomStr = scanner.nextLine().trim();
-        return uomStr.isEmpty() ? null : UnitOfMeasure.valueOf(uomStr);
+        while (true) {
+            System.out.println("Единица измерения (" + UnitOfMeasure.getNames() + "):");
+            System.out.print("  (оставьте пустым, если неизвестно): ");
+            String uomStr = scanner.nextLine().trim();
+
+            if (uomStr.isEmpty()) {
+                return null; // Пользователь не ввёл значение
+            }
+
+            try {
+                return UnitOfMeasure.valueOf(uomStr); // Пытаемся найти в enum
+            } catch (IllegalArgumentException e) {
+                System.out.println("Такой единицы измерения нет. Попробуйте другой вариант.");
+            }
+        }
     }
 
     private Organization readOrganization(Scanner scanner) {

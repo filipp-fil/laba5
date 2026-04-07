@@ -1,16 +1,24 @@
 package commands;
 
 import product.Product;
-import product.ProductApp;
+import product.ConsoleApplication;
 import product.ProductReader;
-import java.util.Iterator;
 import java.util.Scanner;
 
+/**
+ * Команда для удаления всех продуктов, которые больше заданного.
+ * Сравнение происходит по manufactureCost.
+ */
 public class RemoveGreaterCommand implements Command {
-    private final ProductApp app;
+    private final ConsoleApplication app;
     private final ProductReader productReader;
 
-    public RemoveGreaterCommand(ProductApp app, ProductReader productReader) {
+    /**
+     * Конструктор команды remove_greater.
+     * @param app консольное приложение
+     * @param productReader ридер для чтения продукта
+     */
+    public RemoveGreaterCommand(ConsoleApplication app, ProductReader productReader) {
         this.app = app;
         this.productReader = productReader;
     }
@@ -18,17 +26,7 @@ public class RemoveGreaterCommand implements Command {
     @Override
     public void execute(Scanner scanner, String[] args) {
         Product compareProduct = productReader.readProduct(scanner);
-
-        int removed = 0;
-        Iterator<Product> iterator = app.getCollection().iterator();
-        while (iterator.hasNext()) {
-            Product p = iterator.next();
-            if (p.compareTo(compareProduct) > 0) {
-                iterator.remove();
-                removed++;
-            }
-        }
-
+        int removed = app.getCollectionManager().removeGreater(compareProduct);
         System.out.println("Удалено элементов: " + removed);
     }
 
